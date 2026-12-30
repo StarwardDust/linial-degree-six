@@ -1,0 +1,9 @@
+Feasible tip subsets of sizes 0..4: [0, 0, 0, 0, 104]
+Rooted connected domination: 13 DP states: 484
+m=3: n=111, edges=333, CDS=46, tree=110, leaves=65, 4n-7L=-11
+m=4: n=148, edges=444, CDS=62, tree=147, leaves=86, 4n-7L=-10
+m=14: n=518, edges=1554, CDS=222, tree=517, leaves=296, 4n-7L=0
+m=15: n=555, edges=1665, CDS=238, tree=554, leaves=317, 4n-7L=1
+m=21: n=777, edges=2331, CDS=334, tree=776, leaves=443, 4n-7L=7
+m=100: n=3700, edges=11100, CDS=1598, tree=3699, leaves=2102, 4n-7L=86
+All checks passed.

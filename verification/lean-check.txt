@@ -1,0 +1,130 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Lean options: -t 0 -DwarningAsError=true
+Checking Basic
+  exit=0 elapsed=0.22s
+Checking Enum
+  exit=0 elapsed=0.29s
+Checking Ring
+  exit=0 elapsed=0.58s
+Checking Layout
+  exit=0 elapsed=0.23s
+Checking Cuts
+  exit=0 elapsed=0.25s
+Checking Hitting
+  exit=0 elapsed=0.25s
+Checking Trees
+  exit=0 elapsed=0.33s
+Checking Degree
+  exit=0 elapsed=0.35s
+Checking Glue
+  exit=0 elapsed=0.28s
+Checking Cert
+  exit=0 elapsed=0.32s
+Checking Assembly
+  exit=0 elapsed=0.37s
+Checking FamilySix
+  exit=0 elapsed=6.01s
+Checking Specification
+'Linial.Construction.adjacency_agrees' depends on axioms: [propext, Quot.sound]
+  exit=0 elapsed=1.79s
+Checking Linial6
+'Linial.family_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Linial.exact_cds_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Linial.threshold_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Linial.unbounded_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Linial.not_linial_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+  exit=0 elapsed=0.52s
+Checking degree-six targets, boundary cases and leaf definition
+Linial.Construction.adjacency_agrees {m : Nat} (i j : Fin m) (x y : Fin 37) :
+  Adj blockSix (i, x) (j, y) ↔
+    i = j ∧ Construction.inside ↑x ↑y = true ∨ x = 1 ∧ y = 0 ∧ nxt i = j ∨ x = 0 ∧ y = 1 ∧ nxt j = i
+Linial.family_six (m : Nat) (hm : 3 ≤ m) :
+  GraphData (verts blockSix m) (Adj blockSix) ∧
+    (verts blockSix m).length = 37 * m ∧
+      (∀ (x : Fin m × Fin blockSix.m), degree (verts blockSix m) (Adj blockSix) x = 6) ∧
+        ExactLeaves (verts blockSix m) (Adj blockSix) (21 * m + 2)
+Linial.exact_cds_six (m : Nat) (hm : 3 ≤ m) :
+  (∀ (C : Fin m × Fin blockSix.m → Bool), CDS (Adj blockSix) C → 16 * m - 2 ≤ cnt (verts blockSix m) C) ∧
+    ∃ C, CDS (Adj blockSix) C ∧ cnt (verts blockSix m) C = 16 * m - 2
+Linial.threshold_six (m D : Nat) (hm : 3 ≤ m) :
+  (∀ (T : Fin m × Fin blockSix.m → Fin m × Fin blockSix.m → Prop),
+      SpanningTree (Adj blockSix) T → 7 * leafCount (verts blockSix m) T + D < 4 * (verts blockSix m).length) ↔
+    D + 15 ≤ m
+Linial.unbounded_deficit (D N : Nat) :
+  ∃ V L E,
+    GraphData L E ∧
+      N ≤ L.length ∧
+        7 ≤ L.length ∧
+          (∀ (x : V), degree L E x = 6) ∧
+            (∃ T, SpanningTree E T) ∧ ∀ (T : V → V → Prop), SpanningTree E T → 7 * leafCount L T + D < 4 * L.length
+Linial.not_linial_six : ¬LinialSix
+def Linial.GraphData : {V : Type} → List V → (V → V → Prop) → Prop :=
+fun {V} L E => L.Nodup ∧ (∀ (x : V), x ∈ L) ∧ (∀ (x y : V), E x y → E y x) ∧ (∀ (x : V), ¬E x x) ∧ Conn E fun x => true
+def Linial.Conn : {V : Type} → (V → V → Prop) → (V → Bool) → Prop :=
+fun {V} E C =>
+  ∀ (S : V → Prop),
+    (∃ x, C x = true ∧ S x) → (∃ x, C x = true ∧ ¬S x) → ∃ x y, C x = true ∧ C y = true ∧ E x y ∧ S x ∧ ¬S y
+def Linial.CDS : {V : Type} → (V → V → Prop) → (V → Bool) → Prop :=
+fun {V} E C => Conn E C ∧ ∀ (x : V), C x = true ∨ ∃ y, C y = true ∧ E x y
+def Linial.enumV : {V : Type} → {k : Nat} → List V → List (Fin k × V) :=
+fun {V} {k} L => List.flatMap (fun i => List.map (fun x => (i, x)) L) (List.finRange k)
+@[reducible] def Linial.verts : (B : Block) → (k : Nat) → List (Fin k × Fin B.m) :=
+fun B k => enumV (List.finRange B.m)
+def Linial.Adj : (B : Block) → {k : Nat} → Fin k × Fin B.m → Fin k × Fin B.m → Prop :=
+fun B {k} x y =>
+  x.fst = y.fst ∧ B.edge x.snd y.snd = true ∨
+    x.snd = B.v ∧ y.snd = B.u ∧ nxt x.fst = y.fst ∨ x.snd = B.u ∧ y.snd = B.v ∧ nxt y.fst = x.fst
+def Linial.nxt : {k : Nat} → Fin k → Fin k :=
+fun {k} i => if h : ↑i + 1 < k then ⟨↑i + 1, h⟩ else ⟨0, ⋯⟩
+def Linial.degree : {V : Type} → List V → (V → V → Prop) → V → Nat :=
+fun {V} L E x => cnt L fun y => decide (E x y)
+def Linial.SpanningTree : {V : Type} → (V → V → Prop) → (V → V → Prop) → Prop :=
+fun {V} E T =>
+  (∀ (x y : V), T x y → E x y) ∧
+    (∀ (x y : V), T x y → T y x) ∧
+      (Conn T fun x => true) ∧
+        ∀ (F : V → V → Prop),
+          (∀ (x y : V), F x y → T x y) →
+            (∀ (x y : V), F x y → F y x) → (Conn F fun x => true) → ∀ (x y : V), T x y → F x y
+def Linial.IsLeaf : {V : Type} → (V → V → Prop) → V → Prop :=
+fun {V} T x => ∃ y, T x y ∧ ∀ (z : V), T x z → z = y
+def Linial.leafCount : {V : Type} → List V → (V → V → Prop) → Nat :=
+fun {V} L T => cnt L (indicator (IsLeaf T))
+def Linial.ExactLeaves : {V : Type} → List V → (V → V → Prop) → Nat → Prop :=
+fun {V} L E l =>
+  (∀ (T : V → V → Prop), SpanningTree E T → leafCount L T ≤ l) ∧ ∃ T, SpanningTree E T ∧ leafCount L T = l
+def Linial.LinialSix : Prop :=
+∃ D,
+  ∀ (V : Type) (L : List V) (E : V → V → Prop),
+    GraphData L E →
+      7 ≤ L.length → (∀ (x : V), 6 ≤ degree L E x) → ∃ T, SpanningTree E T ∧ 4 * L.length ≤ 7 * leafCount L T + D
+  exit=0 elapsed=0.25s
+Checking kernel replay and axiom allowlist
+  Basic: 3 new logical declarations
+  Enum: 20 new logical declarations
+  Ring: 63 new logical declarations
+  Layout: 21 new logical declarations
+  Cuts: 15 new logical declarations
+  Hitting: identical repeated theorem Linial.cnt.eq_1
+  Hitting: 13 new logical declarations
+  Trees: identical repeated theorem Linial.cnt.eq_1
+  Trees: 30 new logical declarations
+  Degree: 8 new logical declarations
+  Glue: 6 new logical declarations
+  Cert: 30 new logical declarations
+  Assembly: 18 new logical declarations
+  FamilySix: 43 new logical declarations
+  Specification: 7 new logical declarations
+  Linial6: 19 new logical declarations
+Kernel replay passed for 296 logical declarations. Axiom union: #[propext, Quot.sound, Classical.choice]
+  Linial.Construction.adjacency_agrees: #[propext, Quot.sound]
+  Linial.family_six: #[propext, Quot.sound, Classical.choice]
+  Linial.exact_cds_six: #[propext, Quot.sound, Classical.choice]
+  Linial.threshold_six: #[propext, Quot.sound, Classical.choice]
+  Linial.unbounded_deficit: #[Classical.choice, propext, Quot.sound]
+  Linial.not_linial_six: #[Classical.choice, propext, Quot.sound]
+  exit=0 elapsed=7.16s
+Archive match: m=15, n=555, edges=1665, SHA256=310e8443dafcbf40d0f6a8484ba18e72f80f7bea0b38e97597ed24ea49162f33
+Archive match: m=21, n=777, edges=2331, SHA256=ba31f555b5d107db562e06d1f7234ac00da5c98d700490c7fd355310368b6c47
+FamilySix.lean matches the generated table.
+All modules, target checks, kernel replay and axiom checks passed.
