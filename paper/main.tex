@@ -1,0 +1,264 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,tikz}
+\usepackage[margin=24mm,top=24mm,bottom=22mm]{geometry}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\hypersetup{pdftitle={Disproving Linial's Spanning Tree Conjecture at Minimum Degree Six},pdfauthor={YuWen LI},pdfkeywords={spanning trees, maximum leaf number, connected domination, minimum degree, Lean}}
+\definecolor{ink}{HTML}{153849}
+\definecolor{sea}{HTML}{006F64}
+\definecolor{mist}{HTML}{E7F3F0}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{2pt}
+\setlength{\headheight}{14pt}
+\pagestyle{myheadings}
+\markright{\textsf{\small\color{sea}YUWEN LI\quad / \quad LINIAL'S CONJECTURE AT MINIMUM DEGREE SIX}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\gc}{\gamma_{\mathrm{c}}}
+\newcommand{\sect}[1]{\section*{\large\sffamily\color{ink}#1}}
+\tikzset{vert/.style={draw=sea,thick,rounded corners=3pt,fill=white,minimum height=7mm,minimum width=9mm,inner sep=2.4pt},group/.style={vert,fill=mist},conn/.style={draw=ink,semithick}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Disproving Linial's Spanning Tree\\[3pt] Conjecture at Minimum Degree Six\par}
+\medskip
+\href{https://orcid.org/0009-0001-6507-5965}{YuWen LI}
+\quad $\cdot$ \quad 30 December 2026
+\end{center}
+\begin{abstract}
+For each integer $m\ge3$ we construct a connected simple $6$-regular graph on
+$37m$ vertices whose maximum number of leaves in a spanning tree is $21m+2$.
+The limiting leaf fraction is $21/37=4/7-1/259$, so no fixed additive
+constant can restore Linial's proposed bound. To the best of our knowledge,
+this is the first counterexample at minimum degree six. Since the bound
+holds for minimum degrees three through five, six is the first degree at
+which the conjecture fails.
+\end{abstract}
+\noindent{\small\textbf{MSC 2020}\enspace 05C05, 05C35, 05C69\qquad
+\textbf{Keywords}\enspace spanning trees, leaves, connected domination}
+
+\sect{1\quad The bound and the construction}
+Let $L(G)$ be the maximum number of leaves in a spanning tree of $G$.
+Linial's conjecture \cite[p.~99]{KW} asks whether, for each $k\ge3$, some constant $c_k$
+gives $L(G)\ge (k-2)|V(G)|/(k+1)+c_k$ for every connected simple graph of
+minimum degree at least $k$. Kleitman and West \cite{KW} proved the bound for
+$k=3,4$, and Griggs and Wu \cite{GW} for $k=5$. Luong \cite{Luong} gave
+explicit counterexamples for every $k\ge9$, and Li \cite{Li} for $k=8$.
+To our knowledge, only $k=7$ now remains open.
+
+A \emph{connected dominating set} is a nonempty set inducing a connected subgraph
+such that every vertex outside the set has a neighbour in it.
+Write $\gc(G)$ for its minimum size.
+
+\begin{theorem}
+For every integer $m\ge3$ there is a connected simple $6$-regular graph
+$G_m$ satisfying
+\[
+ |V(G_m)|=37m,\qquad \gc(G_m)=16m-2,\qquad L(G_m)=21m+2.
+\]
+\end{theorem}
+\noindent
+Indeed, $L(G_m)-4|V(G_m)|/7=2-m/7\to-\infty$.
+We use the cyclic assembly of \cite[Section~3]{Li} and rooted attachments as in \cite{Luong}.
+The key is an eleven-vertex tip whose ports and three triangles force four choices.
+Two such tips and their entrances force ten choices per block.
+
+\paragraph{One block.}
+Form a clique on $a,b$ and $S=\{s_1,s_2,s_3,s_4\}$.
+Join $x$ to all of $S$ and make $x,z_1,z_2$ a triangle.
+Join both $z$'s to both members of the independent set $C=\{c_1,c_2\}$.
+For each $j\in\{1,2\}$ add an adjacent pair $B_j$ and join both of its
+vertices to $z_j,c_1,c_2$. Complete arm $j$ by joining both vertices
+of $B_j$ to the two ports $p,q$ of a fresh eleven-vertex tip defined
+in Section~2. All vertices in different parts are distinct.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\node[vert] (a) at (0,.56) {$a$};
+\node[vert] (b) at (0,-.56) {$b$};
+\node[group] (s) at (1.55,0) {$S$};
+\node[vert] (x) at (3,0) {$x$};
+\node[vert] (z1) at (4.5,.72) {$z_1$};
+\node[vert] (z2) at (4.5,-.72) {$z_2$};
+\node[group] (c) at (6.35,0) {$C$};
+\node[group] (g1) at (8.25,.72) {$B_1$};
+\node[group] (g2) at (8.25,-.72) {$B_2$};
+\node[group] (t1) at (10.8,.72) {tip 1};
+\node[group] (t2) at (10.8,-.72) {tip 2};
+\draw[conn] (a)--(b)--(s)--(a) (s)--(x) (x)--(z1)--(z2)--(x);
+\foreach \j in {1,2} {\draw[conn] (z\j)--(g\j)--(c)--(z\j) (g\j)--(t\j);}
+\draw[conn,dashed] (a)--++(-1,0) (b)--++(-1,0);
+\end{tikzpicture}\par\medskip
+
+\parbox{.96\linewidth}{\small\textbf{Figure 1.} White boxes denote vertices. Shaded boxes denote groups, including
+$S$ (a clique of four), $C$ (two independent vertices) and $B_j$ (an edge).
+Solid lines denote complete joins except that only $p,q$ connect to $B_j$ in each tip.
+Dashed lines go to other blocks.}
+\end{center}
+\paragraph{Assembly.}
+Take $m$ disjoint copies indexed by $0,\ldots,m-1$. Join $b$ in block $i$
+to $a$ in block $i+1$ modulo $m$. Add no other edges.
+\newpage
+\sect{2\quad The tips and the local lower bound}
+In each arm write $B_j=\{g_1,g_2\}$, using local names.
+The tip consists of the edge $pq$ and three disjoint triangles
+$U,V,W$ with vertices indexed by $1,2,3$. Join $p$ to all of $U$
+and $q$ to all of $V$. Between $U$ and $V$ put the matching $U_iV_i$.
+Join $W_i$ to $U_h$ and $V_h$ exactly when $h\ne i$.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\node[group] (g) at (0,0) {$B_j$};
+\node[vert] (p) at (2,.95) {$p$};
+\node[vert] (q) at (2,-.95) {$q$};
+\node[group] (u) at (5.3,.95) {$U$};
+\node[group] (v) at (5.3,-.95) {$V$};
+\node[group] (w) at (10,0) {$W$};
+\draw[conn] (g)--(p)--(q)--(g);
+\draw[conn] (p)--node[above]{all three}(u) (q)--node[below]{all three}(v);
+\draw[conn] (u)--node[left]{equal index}(v);
+\draw[conn] (u)--node[above,sloped]{unequal indices}(w)
+ (v)--node[below,sloped]{unequal indices}(w);
+\end{tikzpicture}\par\medskip
+
+\parbox{.96\linewidth}{\small\textbf{Figure 2.} Each $g_i$ sees both $p$ and $q$.
+The three pairs of triangles contribute $3$, $6$ and $6$ edges between them.}
+\end{center}
+
+Each arm has $2+11=13$ vertices, so each block has
+$6+5+2\cdot13=37$. The graph is simple and connected.
+The following counts include the edges between blocks.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Vertex & Neighbours by group & Degree\\
+\midrule
+$a,b$ & Other clique vertices, one vertex in the adjacent block & $5+1$\\
+$s_i$ & Other clique vertices, $x$ & $5+1$\\
+$x$ & $S$, both $z$'s & $4+2$\\
+$z_j$ & $x$, the other $z$, $C$, $B_j$ & $1+1+2+2$\\
+$c_i$ & Both $z$'s, $B_1\cup B_2$ & $2+4$\\
+$g_1,g_2$ & The other entrance, $\{z_j,c_1,c_2\}$, both ports & $1+3+2$\\
+$p,q$ & The other port, $B_j$, the corresponding triangle & $1+2+3$\\
+$U_i,V_i$ & Own triangle, matching partner, port, two vertices of $W$ & $2+1+1+2$\\
+$W_i$ & Own triangle, two vertices of $U$, two of $V$ & $2+2+2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\smallskip
+\begin{lemma}
+Every connected dominating set $D$ contains at least four vertices of
+each tip and at least one vertex of the corresponding pair $B_j$.
+\end{lemma}
+\begin{proof}
+No vertex of $U\cup V\cup W$ has a neighbour outside its tip.
+To dominate $W_1$, the set $D$ must therefore meet each tip.
+From any vertex of $D$ in a tip, take a path in $G_m[D]$ to a vertex of $D$
+in another tip. It must leave the first tip through $p$ or $q$ and then pass
+through $B_j$. Hence every component of the selected vertices in the tip
+contains a port. Suppose at most three vertices of the tip are selected.
+
+\emph{Both ports are selected.}
+To dominate $W$, one more vertex is necessary.
+It must touch a port to connect to the rest of $D$, so it is $U_i$ or
+$V_i$ for some $i$. Either choice leaves $W_i$ undominated.
+
+\emph{Only one port is selected.}
+By symmetry take it to be $p$. To reach a vertex dominating $W$,
+a path from $p$ inside the selected tip must use some $U_i$.
+Let $h,\ell$ be the other two indices in $\{1,2,3\}$. The pair $p,U_i$ leaves
+$V_h,V_\ell,W_i$ undominated. The last vertex must touch $p$ or $U_i$.
+A second vertex of $U$ sees only one vertex of $V$.
+The only available vertex of $V$ is $V_i$, which misses $W_i$.
+Finally, $W_h$ misses $V_h$ and $W_\ell$ misses $V_\ell$.
+These are all the possibilities.
+\end{proof}
+
+\newpage
+\sect{3\quad Exact counts}
+\begin{proof}[Proof of Theorem 1]
+Fix a connected dominating set $D$. We count its vertices in three
+disjoint parts. We do not assume that the part of $D$ in a single
+block is connected.
+
+\emph{Inside a block, away from the clique.}
+Let $H$ consist of the $31$ vertices outside the six-vertex clique of
+this block. The two arms contribute at least ten vertices by Lemma~2.
+Only $x$ has a neighbour outside $H$, so $x\in D$.
+A selected path from an arm to $x$ must use $z_1$ or $z_2$.
+If only one vertex among $z_1,z_2,c_1,c_2$ belonged to $D$, it would be
+some $z_j$, leaving the other arm with no exit in $G_m[D]$.
+Consequently $|D\cap H|\ge 10+1+2=13$.
+
+\emph{Inside the clique.}
+Every selected path leaving $H$ must meet $S$, giving one further vertex
+per block. This leaves only $a,b$ uncounted in each block.
+
+\emph{Between blocks.}
+Project paths in $G_m[D]$ to the block indices. Since $D$ meets every
+block, the edges between blocks having both endpoints in $D$ connect all
+$m$ indices. Choose $m-1$ of these edges. Their $2(m-1)$ endpoints
+are distinct and belong to the uncounted pairs $\{a,b\}$. Counting them gives
+\[
+ |D|\ge13m+m+2(m-1)=16m-2.
+\]
+
+\emph{Attainment.}
+In each block select $s_1,x,z_1,z_2$ and, in each arm,
+$g_1,p,q,U_1,U_2$. These fourteen vertices induce a connected
+subgraph and dominate the block. In particular every $W_i$ sees
+$U_1$ or $U_2$. Add both endpoints of the $m-1$ edges linking
+consecutive blocks along the path $0,1,\ldots,m-1$. Each endpoint
+sees the selected $s_1$ in its block. This gives a connected
+dominating set of size $16m-2$.
+
+The nonleaves of any tree of order at least three form a connected dominating
+set, so $L(G_m)\le37m-\gc(G_m)$. Conversely, take a tree spanning a minimum
+connected dominating set and attach each remaining vertex by one edge.
+All attached vertices are leaves, giving $L(G_m)\ge37m-\gc(G_m)$.
+Thus $L(G_m)=37m-\gc(G_m)=21m+2$.
+\end{proof}
+
+\noindent\textbf{Sharpness and scope.}
+The limiting domination fraction $16/37$ exceeds $3/7$ by exactly $1/259$.
+Since $4|V(G_m)|-7L(G_m)=m-14$, the first strict violation of $L\ge4n/7$
+in this family occurs at $m=15$ ($555$ vertices, $317$ leaves).
+We do not claim global minimality.
+Simarova's lower bound \cite{Sim} and Theorem~1 place the best asymptotic
+leaf fraction for minimum degree at least six in $[11/21,21/37]$.
+Whether $21/37$ is optimal remains open.
+
+\medskip
+{\small\noindent\textbf{Verification and contributions.}
+YuWen LI selected the problem and directed the research and verification. OpenAI's ChatGPT and Codex assisted by generating the construction, mathematical arguments, manuscript, Lean proofs and verification scripts.
+The \href{https://github.com/StarwardDust/linial-degree-six/releases/tag/v1.0.0}{Lean 4.19.0 release (v1.0.0)}
+reuses eleven general modules from \cite{Li}.
+The new modules FamilySix, Specification and Linial6
+certify the block, check its adjacency rules and prove the exact counts and
+unbounded deficit. The proof above is self-contained.\par}
+\begingroup
+\small
+\renewcommand{\refname}{\normalsize\sffamily\color{ink}References}
+\begin{thebibliography}{5}\raggedright
+\setlength{\itemsep}{1pt}
+\bibitem{KW} D. J. Kleitman and D. B. West.
+\href{https://doi.org/10.1137/0404010}{Spanning trees with many leaves}.
+\emph{SIAM J. Discrete Math.} \textbf{4} (1991), 99--106.
+\bibitem{GW} J. R. Griggs and M. Wu.
+\href{https://doi.org/10.1016/0012-365X(92)90331-9}{Spanning trees in graphs of minimum degree 4 or 5}.
+\emph{Discrete Math.} \textbf{104} (1992), 167--183.
+\bibitem{Luong} A. Luong.
+\href{https://hexagonmath.org/2612.07341v2}{Explicit counterexamples to Linial's conjecture for all $\delta\ge9$}.
+Hexagon~2612.07341v2 (2026).
+\bibitem{Li} Y. Li.
+\href{https://hexagonmath.org/2612.08427v1}{Counterexamples to Linial's spanning tree conjecture at minimum degree eight}.
+Hexagon~2612.08427v1 (2026).
+\bibitem{Sim} E. N. Simarova.
+\href{https://doi.org/10.1007/s10958-018-4132-2}{A bound on the number of leaves in a spanning tree of a connected graph of minimal degree~6}.
+\emph{Zap. Nauchn. Sem. POMI} \textbf{464} (2017), 112--131.
+English translation in \emph{J. Math. Sci.} \textbf{236} (2019), 542--553.
+\end{thebibliography}
+\endgroup
+\end{document}
